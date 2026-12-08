@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lunatic — Taslak 03 "HAT"</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d1d;--blue:#1e56c8;--blue-l:#6ea8ff;--ink:#e7e5e0;--dim:#8799be;--mono:'JetBrains Mono',monospace;--cond:'Archivo',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--cond)}
+
+.hero{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(110,168,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(110,168,255,.05) 1px,transparent 1px);background-size:72px 72px}
+.grid::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 42%,transparent,rgba(7,13,29,.9))}
+
+/* nav */
+nav{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:clamp(18px,2.6vh,30px) clamp(20px,3.4vw,56px)}
+.mark{font-weight:800;letter-spacing:.34em;font-size:14px;font-stretch:110%}
+.mark i{color:var(--blue-l);font-style:normal}
+.nav-r{display:flex;align-items:center;gap:22px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim)}
+.lang b{color:var(--ink)}
+.menu{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.menu span{display:block;width:26px;height:2px;background:var(--ink);transition:.3s}
+.menu:hover span{background:var(--blue-l)}
+.menu:hover span:nth-child(2){width:18px}
+
+/* başlık bloğu */
+.copy{position:relative;z-index:10;padding:clamp(14px,3.4vh,36px) clamp(20px,3.4vw,56px) 0;max-width:1360px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--blue-l);margin-bottom:18px;display:flex;gap:12px;align-items:center}
+.kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue-l);box-shadow:0 0 14px var(--blue-l)}
+h1{font-size:clamp(44px,6.9vw,116px);line-height:.92;font-weight:900;font-stretch:118%;text-transform:uppercase;letter-spacing:-.015em;color:var(--ink)}
+h1 .l1{display:block;color:var(--ink)}
+h1 .l2{color:transparent;-webkit-text-stroke:2px var(--ink);display:block}
+h1 .l3{display:block;color:var(--blue-l)}
+.meta{margin-top:clamp(12px,2vh,20px);display:flex;gap:clamp(16px,3vw,44px);flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+.meta b{color:var(--ink);font-weight:500}
+
+/* hat haritası */
+.map{position:relative;z-index:10;flex:1;display:flex;align-items:center;padding:0 clamp(20px,3.4vw,56px)}
+svg.line{width:100%;height:auto;max-height:36vh;overflow:visible}
+.rail{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round}
+.rail-glow{fill:none;stroke:rgba(110,168,255,.35);stroke-width:14;stroke-linecap:round;filter:blur(6px)}
+.st{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}
+.st.done{fill:var(--ink)}
+.st.now{fill:var(--blue-l);stroke:#fff}
+.stname{font-family:var(--mono);font-size:12px;letter-spacing:.22em;fill:var(--dim);text-transform:uppercase}
+.stname.on{fill:var(--ink)}
+.you{font-family:var(--mono);font-size:11px;letter-spacing:.3em;fill:var(--blue-l)}
+.train{fill:#fff;filter:drop-shadow(0 0 8px var(--blue-l))}
+
+/* alt bar */
+.bottom{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 clamp(20px,3.4vw,56px) clamp(20px,3.4vh,34px);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding:15px 26px;transition:.3s}
+.btn:hover{background:#2a63d8;box-shadow:0 0 34px rgba(30,86,200,.55)}
+.coords{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim)}
+
+.copy>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.copy>*:nth-child(2){animation-delay:.1s}.copy>*:nth-child(3){animation-delay:.2s}
+.map{animation:up .9s .25s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+
+@media (max-width:860px){
+  h1{font-size:clamp(38px,11vw,64px)}
+  .map{padding:0 12px}
+  svg.line{max-height:32vh}
+  .stname{font-size:9px;letter-spacing:.1em}
+  .you{font-size:9px}
+  .bottom{padding-bottom:22px}
+}
+</style>
+<style>.shot *{animation:none!important;transition:none!important}</style>
+<script>if(location.search.indexOf('shot')>-1)document.documentElement.classList.add('shot')</script>
+</head>
+<body>
+<section class="hero">
+  <div class="grid"></div>
+
+  <nav>
+    <div class="mark">LUNATİC<i>.</i></div>
+    <div class="nav-r">
+      <div class="lang"><b>TR</b> / EN</div>
+      <div class="menu"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <div class="copy">
+    <div class="kicker">AI destekli koç — gelişim hattı</div>
+    <h1><span class="l1">Her maç</span><span class="l2">bir durak.</span><span class="l3">Son durak zirve.</span></h1>
+    <div class="meta">
+      <span>hat: <b>LNT-01</b></span>
+      <span>sefer: <b>her gece</b></span>
+      <span>durak: <b>senin oyunun</b></span>
+    </div>
+  </div>
+
+  <div class="map">
+    <svg class="line" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet">
+      <path class="rail-glow" d="M20,240 C260,240 300,120 520,120 S 850,210 1180,60"/>
+      <path class="rail" id="rail" d="M20,240 C260,240 300,120 520,120 S 850,210 1180,60"/>
+      <circle class="st done" cx="20" cy="240" r="9"/>
+      <text class="stname on" x="20" y="278" text-anchor="start">Başlangıç</text>
+      <circle class="st done" cx="330" cy="177" r="9"/>
+      <text class="stname on" x="330" y="215" text-anchor="middle">Alışkanlık</text>
+      <circle class="st now" cx="560" cy="124" r="11"/>
+      <text class="you" x="560" y="90" text-anchor="middle">● SEN BURADASIN</text>
+      <text class="stname on" x="560" y="162" text-anchor="middle">Analiz</text>
+      <circle class="st" cx="830" cy="150" r="9"/>
+      <text class="stname" x="830" y="188" text-anchor="middle">İstikrar</text>
+      <circle class="st" cx="1180" cy="60" r="9"/>
+      <text class="stname" x="1160" y="34" text-anchor="end">Zirve</text>
+      <circle class="train" id="train" r="6"/>
+    </svg>
+  </div>
+
+  <div class="bottom">
+    <a class="btn" href="#">Yakında — hatta yerini al</a>
+    <div class="coords">41.03°K 28.97°D — İST · GECE SEFERİ</div>
+  </div>
+</section>
+
+<script>
+// vagon hattı boyunca ilerler
+const p=document.getElementById('rail'),t=document.getElementById('train'),L=p.getTotalLength();
+(function f(ts){const u=(ts/9000)%1,pt=p.getPointAtLength(u*L);t.setAttribute('cx',pt.x);t.setAttribute('cy',pt.y);requestAnimationFrame(f)})(0);
+</script>
+</body>
+</html>
